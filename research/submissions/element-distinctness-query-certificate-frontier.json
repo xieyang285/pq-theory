@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact element-distinctness frontier - decision-tree depth n, distinctness certificate n, collision certificate 2",
+  "claim": "For 2 <= n <= m and inputs f : Fin n -> Fin m, stated for an abstract deterministic query decision-tree interface quantified in the theorem itself (any Tree a b with leaf/query constructors, evaluation ev, depth predicate DL, the evaluation and depth equations, depth inversion for query nodes, and the induction principle of the usual inductive decision-tree type, which is a model of this interface; the statement references no candidate-defined definition, only core Lean and the pinned OptimalOTS parameters): (1) every decision tree deciding injectivity of f (leaf true iff f injective) has depth at least n; the adversary lemma shows any tree of depth d with d + |Q| < n, Q the already-queried coordinates, sends an injective input and a non-injective input agreeing with the identity embedding on Q to the same leaf. (2) Depth n suffices exactly: querying every coordinate and answering whether the accumulated values are nodup decides injectivity. (3) Certificate asymmetry is exact: for injective f, a coordinate set Q certifies injectivity (every g agreeing with f on Q is injective) iff Q contains every coordinate, so distinctness certificates need all n coordinates; whereas every non-injective f has a two-coordinate collision certificate i != j with f i = f j, and every g agreeing on those two coordinates is non-injective. This is the exact classical query/certificate baseline for Ambainis' quantum element-distinctness problem in the T1 quantum-query ladder: classical depth and YES-certificate cost are both exactly n, NO-certificate cost is exactly 2. Anchored root conjunct: at the pinned OptimalOTS parameters, deciding pairwise distinctness of OptimalOTS.pkBits coordinate values in Fin OptimalOTS.hashBits has decision-tree depth exactly OptimalOTS.pkBits, with the collision certificate (imports [OptimalOTS.Model]).",
+  "novelty": "Authenticated scan 2026-12-14: 633 open PR titles, 593 closed PR titles (371 merged), and 355 credited research/submissions slugs on the research branch searched for distinctness/decision tree/certificate complexity/Ambainis/adversary/element: zero open, closed/merged or credited result on element distinctness, decision-tree depth or certificate complexity (repo-wide PR search 'certificate complexity' total 0; 'distinctness' 9 hits are unrelated uses of 'distinct'; 'decision tree' 7 hits are adaptive-search/RS query budgets below). Sakura/Simon families suggested earlier are now occupied (open #1094/#1093 Sakura, #1200 Simon, #529 Merkle domain separation), so this reserve uses a fresh family. No prior card states the exact depth-n decision-tree frontier together with the n-vs-2 certificate asymmetry for element distinctness. Sign-time rescan 2026-12-15: only new same-name hit is open PR #1614 (quantum-walk subset-size cost), distinguished in prior_art; no credited slug or open/merged PR states the classical depth-n + n-vs-2 certificate frontier.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #985: adaptive RS local correction exact query frontier, k-1 queries impossible, k suffice",
+      "relationship": "Reed-Solomon local correction query budget in T5: queries are codeword coordinates and the threshold is the RS dimension. Here the problem is element distinctness of an arbitrary function Fin n -> Fin m, the exact depth is n (all coordinates), and the certificate asymmetry n vs 2 has no RS analogue in that result."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PRs #563 (classical adaptive collision search exact count) and #527 (adaptive multi-target permutation-inversion query budget)",
+      "relationship": "Adaptive search/inversion query counts for finding a collision or preimage in a random function/permutation, with adaptivity-useless counts. Here a deterministic decision tree must decide injectivity for every input, depth is exactly n by an adversary pair reaching one leaf, and certificates are classified exactly; no random function, birthday count or inversion budget is used."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1122 claw-finding query-split exact frontier; credited qrom-collision-bht-tightness and t1-leanxmss-adaptive-qrom-grover-tightness",
+      "relationship": "Quantum collision/claw/Grover query budgets in the QROM. This result is the classical deterministic baseline those quantum speedups are measured against for element distinctness: exact classical depth n and certificate costs n (YES) vs 2 (NO), with no oracle, amplitude or probability statement."
+    },
+    {
+      "reference": "Ambainis, Quantum walk algorithm for element distinctness (2007); Buhrman-de Wolf certificate complexity background",
+      "relationship": "Classical background: element distinctness is the canonical quantum-walk problem and certificate complexity is standard. The formalized contribution is the complete exact frontier in core Lean with no imports: adversary depth lower bound n, matching depth-n tree, distinctness-certificate iff all coordinates, and two-coordinate collision certificate."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1614: Summit T1.1 exact quantum-walk element-distinctness frontier (subset-size dichotomy, Ambainis walk cost T(s)=s*s+N/s)",
+      "relationship": "Quantum-walk cost optimization over subset size s; no decision tree, no certificate. Here: deterministic classical decision-tree depth is exactly n for deciding injectivity of Fin n -> Fin m on every input, with exact certificate asymmetry n (distinct) vs 2 (collision). Different model, different frontier, neither implies the other."
+    }
+  ],
+  "research_direction": "Summit T1: exact classical query and certificate frontier for element distinctness (quantum-query baseline)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/0311001",
+        "title": "Quantum walk algorithm for element distinctness",
+        "authors": [
+          "Andris Ambainis"
+        ],
+        "relationship": "Defines element distinctness as a quantum query problem with O(n^{2/3}) quantum algorithm; the exact classical decision-tree depth n and certificate asymmetry proved here are the classical baseline, formalized from scratch.",
+        "priority_evidence": "Ambainis 2007 long predates this submission and defines the element-distinctness problem formalized here."
+      },
+      {
+        "reference": "https://doi.org/10.1016/S0304-3975(02)00144-1",
+        "title": "Complexity measures and decision tree complexity",
+        "authors": [
+          "Harry Buhrman",
+          "Ronald de Wolf"
+        ],
+        "relationship": "Certificate complexity background: YES/NO certificate costs. The exact n-vs-2 asymmetry for element distinctness is proved here directly in core Lean.",
+        "priority_evidence": "Buhrman-de Wolf 2002 predates this submission and defines certificate complexity."
+      }
+    ],
+    "discovery_basis": "Authenticated GitHub scan 2026-12-14 via read-only API helper: 633 open PR titles, 593 closed PR titles (371 merged), research-branch tree with 355 credited submission slugs, and repo-wide PR searches for distinctness (9 unrelated), decision tree (7 adaptive/RS), certificate complexity (0), Ambainis (1 mention in #1181), Sakura (open #1094/#1093) and Simon (open #1200). Nearest results distinguished in prior_art. Bricks index not run in this session (see limitations/state); coordinator to run pnp bricks before PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/element-distinctness-query-certificate-frontier.json",
+    "reproduce": "Run pnp check research/submissions/element-distinctness-query-certificate-frontier.json (pq-theory, Policy v7 wave2, no_self_defs_in_statement). Artifact imports [OptimalOTS.Model]; root anchored at OptimalOTS.pkBits/hashBits and quantified over an abstract decision-tree interface, so the statement references no candidate-defined definition. Locally elaborated against a stub of the pinned OptimalOTS declarations (upstream not built locally) with lean --trust=0 exit 0 and #print axioms element_distinctness_frontier = [propext, Classical.choice, Quot.sound]; hosted verifier compiles against real pinned OptimalOTS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xde283297b5bD45c3b49E8b9Cbdd2C23BC3cE54b7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Design, Lean proof and local verification by Muse Spark (Meta AI) for the account holder; element distinctness is classical (Ambainis 2007)."
+  },
+  "limitations": "Deterministic classical decision-tree and certificate classification for 2 <= n <= m, for any tree type satisfying the stated leaf/query/evaluation/depth/induction interface (the usual inductive decision-tree type is a model); it gives no randomized, quantum or QROM query bound, no probability statement, and does not prove Ambainis' quantum-walk upper bound or any quantum lower bound. The depth model counts coordinate queries in a deterministic decision tree only. Static check validates format only; proof checking is by the isolated Policy v7 verifier."
+}
